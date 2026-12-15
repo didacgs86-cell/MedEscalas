@@ -1,11 +1,30 @@
-# MedEscalas v1.0 preliminar
-52 entradas interactivas, incluidas fórmulas y selectores. No es un producto clínicamente validado. ASIA es un selector AIS, no una evaluación ISNCSCI completa; CIWA-Ar suma puntuaciones ya obtenidas; NEWS2 solo escala de saturación 1; PSI no implementa el cribado inicial de clase I; SOFA clásico, no SOFA-2. Referencias bibliográficas enlazan a búsquedas PubMed, no todas han sido cotejadas individualmente. No usar para decisiones clínicas sin revisión independiente.
+# MedEscalas v1.1 · Creado por Dídac González Sans
 
-## Publicación
-Subir index.html, app.js, scales.js, manifest.json, sw.js y ambos iconos a la raíz de un alojamiento estático HTTPS (por ejemplo GitHub Pages). En GitHub Pages: repositorio nuevo, subir archivos, Settings > Pages > Deploy from a branch > main / root. Abrir la URL publicada en Safari y Compartir > Añadir a pantalla de inicio. Abrir una vez con conexión para instalar caché. No se ha probado instalación en iPhone real.
+Aplicación PWA para **uso personal** del autor. Herramienta de apoyo, no un sistema certificado de diagnóstico o prescripción. No introducir identificadores de pacientes.
+
+## Cambios v1.1
+
+- Autoría y uso personal visibles en la interfaz.
+- Pantalla de resultados: finalidad de la escala, interpretación por puntuación, conducta clínica orientativa y advertencias.
+- Texto de informe más detallado y copiable.
+- Enlace a guía de consulta y estado de revisión cuando existe revisión focalizada.
+- Corrección de caché offline: nueva versión para descargar `clinical-guidance.js`.
+- **La revisión de algunas recomendaciones no equivale a validación integral de las 52 escalas.**
+
+## Actualización en GitHub Pages
+
+Subir y reemplazar en la raíz: `index.html`, `app.js`, `scales.js`, `clinical-guidance.js`, `sw.js`, `manifest.json`, `icon-192.png`, `icon-512.png` (y opcionalmente este README). En GitHub Settings → Pages debe estar configurado `main / (root)`. Una vez publicado, recargar la web con conexión para renovar el caché del service worker.
+
+## Limitaciones
+
+- ASIA es selector y no calcula examen ISNCSCI.
+- NEWS2 solo incluye escala SpO₂ 1.
+- PSI no clasifica automáticamente clase I.
+- SOFA es la versión clásica; SOFA-2 no está implementado.
+- CIWA-Ar requiere valoración previa de cada ítem.
+- La atribución de autoría describe el proyecto personal; las escalas originales conservan sus autores y fuentes.
+- Las recomendaciones no sustituyen protocolos locales, valoración clínica y pruebas diagnósticas.
 
 ## Prueba local
-python -m http.server 8000, abrir http://localhost:8000. Los datos clínicos no se guardan; tema y favoritos usan localStorage. Las referencias externas requieren conexión. Para actualizar, cambiar versión de caché en sw.js.
 
-## Validación pendiente
-Revisar cada ítem y límite contra fuente primaria, realizar casos de referencia y pruebas de extremos, verificar población aplicable, traducción y versión, y revisar requisitos regulatorios antes de uso asistencial. Se comprobó sintaxis JavaScript, no validación clínica ni pruebas de navegador completas.
+Ejecutar `python -m http.server 8000` desde la carpeta y abrir `http://localhost:8000`. Conexión HTTPS requerida para instalar PWA en teléfono. Las referencias externas requieren Internet.
